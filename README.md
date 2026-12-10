@@ -2,6 +2,8 @@
 
 Run a **free, uncensored open-weights AI model** on Kaggle's free GPUs and use it from **[OpenCode](https://opencode.ai)** on your own computer, on **Linux, Windows, macOS or WSL**, even if your computer has no graphics card.
 
+> **New to all this? Start with [START-HERE.md](START-HERE.md)**: a step-by-step guide with every command to copy, for Windows and Linux.
+
 ```
  Your PC (no GPU needed)                         Kaggle notebook (free 2x NVIDIA T4)
 ┌──────────────────────────┐                     ┌──────────────────────────────────────┐
@@ -43,6 +45,7 @@ You repeat steps 1, 3 and 4 every time you start a new Kaggle session, because t
 
 ## Guides
 
+- **[START-HERE.md](START-HERE.md): complete beginner walkthrough (start here).**
 - [Kaggle setup](docs/kaggle-setup.md): account, phone verification, running the notebook, quotas, switching models.
 - [Linux, macOS and WSL](docs/linux.md): install, everyday use, updating, uninstalling.
 - [Windows](docs/windows.md): WSL (recommended) or native PowerShell.
