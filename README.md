@@ -31,17 +31,97 @@ Run a **free, uncensored open-weights AI model** on Kaggle's free GPUs and use i
 | [`install/install.ps1`](install/install.ps1) | Installer for native Windows (PowerShell). |
 | [`docs/`](docs/) | Detailed guides (links below). |
 
-## Quick start
+## How to use it (step by step)
 
-1. **Kaggle:** import the notebook, set **GPU T4 x2** and **Internet ON**, then run cells 1 to 4 one at a time. See [docs/kaggle-setup.md](docs/kaggle-setup.md).
-2. **Your PC:** install Python 3.8+ and OpenCode, then run the installer:
-   - Linux / macOS / WSL: `sh install/install.sh`. See [docs/linux.md](docs/linux.md).
-   - Windows: `powershell -ExecutionPolicy Bypass -File install\install.ps1`. See [docs/windows.md](docs/windows.md).
-3. **Connect:** copy the `BASE URL / API KEY / MODEL` block printed by cell 4, then run `kaggle-url`.
-4. **Use it:** run `unc` (interactive) or `unc run "your prompt"` (one-shot).
-5. **Finish:** stop the heartbeat cell, then **stop the Kaggle session** so you don't waste GPU hours.
+> Never used a terminal before? [START-HERE.md](START-HERE.md) explains every step in more detail, with examples of what you should see.
 
-You repeat steps 1, 3 and 4 every time you start a new Kaggle session, because the URL and key change each session.
+### A. One-time setup on Kaggle
+
+1. Make a free account at <https://www.kaggle.com>, then go to **Settings → Phone verification** and verify your phone. Without it, the free GPUs stay locked.
+2. Download this repo: click the green **Code** button → **Download ZIP**, then extract it.
+3. On Kaggle, click **+ Create → New Notebook**. In the notebook, click **File → Import Notebook**, upload `notebook/kaggle-uncensored-endpoint.ipynb`, and click **Import**. Leave the notebook **private**.
+
+### B. One-time setup on your computer
+
+**Windows** (in **Terminal** or **PowerShell**; open a **new** terminal after each install):
+
+```powershell
+winget install -e --id Python.Python.3.12
+winget install -e --id OpenJS.NodeJS.LTS
+```
+```powershell
+npm install -g opencode-ai
+cd $HOME\Downloads\free-uncensored-opencode-main
+powershell -ExecutionPolicy Bypass -File install\install.ps1
+```
+
+Then open a new terminal and check that it worked: `unc --help`
+
+**Linux** (Ubuntu/Mint/Debian shown; Fedora uses `dnf`, Arch uses `pacman`):
+
+```sh
+sudo apt update && sudo apt install -y python3 git curl wl-clipboard xclip
+curl -fsSL https://opencode.ai/install | bash
+```
+```sh
+git clone https://github.com/DesolateMartial553/free-uncensored-opencode.git
+cd free-uncensored-opencode
+sh install/install.sh
+```
+
+Then open a new terminal and check that it worked: `unc --help`. If the installer said `~/.local/bin` isn't on your PATH, first run `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc`, then open a new terminal.
+
+### C. Every time you want to use it
+
+1. **Open your notebook on Kaggle** (**Your Work → Code →** your notebook → **Edit**).
+2. **Settings menu → Accelerator → GPU T4 x2** (confirm with **Turn on GPU T4 x2**). Internet must be on: if the Settings menu says **Turn on internet**, click it.
+3. **Run cells 1, 2, 3 and 4 one at a time.** Click a cell and press **Shift + Enter**, then wait until it finishes before running the next one. Don't use Run All.
+
+   | Cell | Takes | You should see |
+   |---|---|---|
+   | 1 | ~1 min | `GPUs found: 2` and `CELL 1 OK` |
+   | 2 | ~3 min | the 18 GB model download reach 100% |
+   | 3 | ~3 min | `100% GPU` and `65536` |
+   | 4 | ~30 s | a block with **BASE URL**, **API KEY** and **MODEL**. If its self-test line says `err:URLError`, that's normal for a brand-new link. |
+
+4. **Select the BASE URL / API KEY / MODEL lines and press Ctrl + C.**
+5. **On your computer**, in a terminal:
+   ```sh
+   kaggle-url
+   ```
+   You want `with key -> 200` and `without key -> 401`, then `saved`. If you see another number, wait 15 seconds and run it again.
+6. **Start the AI** in the folder you want it to work in:
+   ```sh
+   mkdir ai-work
+   cd ai-work
+   unc
+   ```
+   Type your message and press **Enter**. Leave with `/exit` or **Ctrl + C**.
+   You can also get a one-shot answer without the chat window: `unc run "your question"`
+7. *(Optional)* In Kaggle, click ▶ on the **last cell** (the heartbeat). It shows `tunnel: 200` every minute while everything is working.
+
+### D. When you're finished (don't skip it: GPU hours keep counting)
+
+1. Leave `unc` with `/exit`.
+2. In Kaggle, click **Cancel Run** to stop the heartbeat. A red `KeyboardInterrupt` is normal.
+3. **Run → Stop session.** You should see "Session stopped."
+4. Never click **Save Version**: it would save your key into the notebook.
+
+Next time, start again at **C**. The link and key are new each session, which is why you run `kaggle-url` every time.
+
+### Useful commands
+
+| Command | What it does |
+|---|---|
+| `kaggle-url` | Saves the link and key you copied from cell 4 (reads the clipboard) |
+| `kaggle-url "BASE URL: … API KEY: …"` | Same, but with the text pasted in quotes |
+| `unc` | Opens the chat (OpenCode) on your Kaggle model |
+| `unc run "question"` | One answer, printed in the terminal |
+| `unc --list` | Shows which model is loaded on the GPUs |
+| `unc --dry-run` | Checks everything without opening OpenCode |
+| `unc --help` | Shows help |
+
+Problems? See [docs/troubleshooting.md](docs/troubleshooting.md).
 
 ## Guides
 
