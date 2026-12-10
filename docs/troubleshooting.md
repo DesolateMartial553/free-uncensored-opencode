@@ -9,6 +9,7 @@
 | Cell 2 download stops or fails | Network hiccup or full disk | Re-run cell 2 (it resumes). Check `df -h`. |
 | Cell 3 shows `CPU` in PROCESSOR | Model too big for the GPUs | Use a smaller model or a lower quantisation ([models.md](models.md)). |
 | Cell 3 or 5 time out | The first load from disk is slow | Re-run the cell. The second try is usually much faster. |
+| Cell 4 self-test: `err:URLError` for both | The new tunnel hostname isn't reachable from inside Kaggle yet | Usually harmless. Run `kaggle-url` on your PC: if it shows 200 and 401, you're fine. |
 | Cell 4: `tunnel failed: check cf.log` | Cloudflare quick tunnels are sometimes rate-limited | Wait a minute and re-run cell 4. |
 | Cell 4: `without key -> 200` | Something other than the proxy answered | Restart the session and run cells 1 to 4 again. Don't use that URL. |
 | Heartbeat: `tunnel: error …` | The tunnel died | Re-run cell 4 (it replaces a dead tunnel), then `kaggle-url` with the new block. |

@@ -61,7 +61,7 @@ You repeat steps 1, 3 and 4 every time you start a new Kaggle session, because t
 | Your PC | **Python 3.8+** and **OpenCode 2.x**. Tested with OpenCode 2.4.6 on Arch Linux. No GPU or big RAM needed. |
 | Clipboard (optional) | Linux: `wl-clipboard` (Wayland) or `xclip`/`xsel` (X11). Windows and macOS work out of the box. You can always pass the text as an argument instead. |
 
-**Tested:** Linux (Arch, OpenCode 2.4.6). **Not yet tested on real hardware:** native Windows and macOS. The code handles them, but please open an issue if something breaks.
+**Tested:** a full live run on Linux (Arch, OpenCode 2.4.6) on 2026-12-10. It followed [START-HERE.md](START-HERE.md) from importing the notebook to stopping the session: model download ~3 min, warm-up ~3 min, replies in ~12 s, and file creation plus shell commands worked. **Not yet tested on real hardware:** native Windows and macOS. The code handles them, but please open an issue if something breaks.
 
 ## Privacy and security
 

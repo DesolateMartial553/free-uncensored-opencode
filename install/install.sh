@@ -35,7 +35,7 @@ case ":$PATH:" in
     *":$BIN:"*) ;;
     *) say ""
        say "NOTE: $BIN is not on your PATH yet. Add this line to ~/.bashrc (or ~/.zshrc), then open a new terminal:"
-       say "    export PATH=\"\$HOME/.local/bin:\$PATH\"" ;;
+       say "    export PATH=\"$BIN:\$PATH\"" ;;
 esac
 
 if command -v opencode >/dev/null 2>&1; then

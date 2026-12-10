@@ -199,10 +199,10 @@ It should print some help text. **Linux is done.**
 
 ### Step 3.1: Start the Kaggle notebook
 1. Open <https://www.kaggle.com> → **Your Work** → **Code** → click your notebook → **Edit**.
-2. On the right there's a **Settings** / **Session options** panel. Click the small arrow on the right edge if it's hidden. Set:
-   - **Accelerator** → **GPU T4 x2**
-   - **Internet** → **On**
-3. If the session isn't running, click the **power button** (top right) to start it.
+2. In the notebook's menu bar, click **Settings**:
+   - **Accelerator** → **GPU T4 x2**. A box pops up showing how many GPU hours you have left this week; click **Turn on GPU T4 x2**.
+   - Internet: if the menu says **Turn on internet**, click it. If it says **Turn off internet**, internet is already on, so leave it alone.
+3. You don't need to start the session yourself: it starts automatically when you run cell 1. The bottom bar says **Draft Session off (run a cell to start)** until then.
 
 ### Step 3.2: Run cells 1, 2, 3 and 4, one at a time
 The notebook is split into boxes called **cells**. To run one, click inside it and press **Shift + Enter**, or click the ▶ button next to it.
@@ -214,7 +214,7 @@ Wait for each cell to **finish** before running the next. A cell has finished wh
 | **Cell 1** | 1 minute | `GPUs found: 2` and `CELL 1 OK: now run cell 2` |
 | **Cell 2** | 3 to 6 minutes | A download bar reaching 100%, then a list with the model's name |
 | **Cell 3** | 1 to 8 minutes | `100% GPU` and `CONTEXT 65536` |
-| **Cell 4** | 30 seconds | `with key -> 200 | without key -> 401`, then a block with **BASE URL**, **API KEY** and **MODEL** |
+| **Cell 4** | 30 seconds | A `self-test` line, then a block with **BASE URL**, **API KEY** and **MODEL**. The self-test may say `err:URLError` because the brand-new link takes a moment to start working. That's fine: carry on, and `kaggle-url` re-tests it in step 3.4. |
 
 > **Don't use "Run All"**: the last cell runs forever and would block the others.
 > If a cell shows a red error, read the message. It usually says exactly what to fix (for example "turn Internet ON"). Then run that cell again.
@@ -283,7 +283,7 @@ OpenCode opens in the terminal. **Type your message at the bottom and press Ente
 - To leave OpenCode: type `/exit` and press Enter, or press **Ctrl + C**.
 
 ### Step 3.6: Start the heartbeat cell (recommended)
-Back in Kaggle, run the **last cell** (the heartbeat). Every minute it prints a line like `model loaded: ... | tunnel: 200`. If `tunnel:` stops saying `200`, the connection broke: run **cell 4** again, then repeat steps 3.3 and 3.4.
+Back in Kaggle, run the **last cell** (the heartbeat) by clicking its ▶ button. (Shift + Enter also works, but on the last cell it adds an empty new cell below it.) Every minute it prints a line like `model loaded: ... | tunnel: 200`. If `tunnel:` stops saying `200`, the connection broke: run **cell 4** again, then repeat steps 3.3 and 3.4.
 
 ---
 
@@ -292,8 +292,8 @@ Back in Kaggle, run the **last cell** (the heartbeat). Every minute it prints a 
 Kaggle gives you about **30 free GPU hours a week**, and they keep counting while the session is on, even if you're not using it.
 
 1. In the terminal, leave OpenCode (`/exit` or **Ctrl + C**).
-2. In Kaggle, click the **■ (stop)** button to stop the heartbeat cell.
-3. Click the **power button** (top right) → **Stop Session**.
+2. In Kaggle, click **Cancel Run** in the toolbar to stop the heartbeat cell. A red `KeyboardInterrupt` message appears, which is normal.
+3. In the menu bar, click **Run** → **Stop session**. You should see "Session stopped." and the bottom bar changes to **Draft Session off**.
 4. **Never** click **Save Version**: it would save your key in the notebook.
 
 Next time, start again from [Step 3.1](#step-31-start-the-kaggle-notebook). The key and link are new each time, which is why you repeat steps 3.3 and 3.4.
@@ -307,14 +307,14 @@ Next time, start again from [Step 3.1](#step-31-start-the-kaggle-notebook). The 
 3. Terminal: `kaggle-url`
 4. Terminal: `cd` into your work folder, then `unc`
 5. Kaggle: run the **heartbeat** (last cell).
-6. Done? `/exit`, stop the heartbeat, **Stop Session**.
+6. Done? `/exit`, **Cancel Run** on the heartbeat, then **Run → Stop session**.
 
 ## Something went wrong?
 
 | What you see | What to do |
 |---|---|
-| Cell 1 says `No internet` | Settings panel → **Internet On**, then run cell 1 again. If the option is greyed out, verify your phone (step 1.1). |
-| Cell 1 says `GPUs found: 1` or `0` | Settings panel → Accelerator **GPU T4 x2**, restart the session, then run cell 1 again. |
+| Cell 1 says `No internet` | **Settings** menu → **Turn on internet**, then run cell 1 again. If the option is greyed out, verify your phone (step 1.1). |
+| Cell 1 says `GPUs found: 1` or `0` | **Settings** menu → **Accelerator** → **GPU T4 x2**, then **Run → Stop session**, then run cell 1 again. |
 | `unc: no usable ...kaggle.json yet` | You skipped step 3.4: run `kaggle-url`. |
 | `unc: Kaggle endpoint answered HTTP 401` | The key changed (a new session). Copy the new block from cell 4 and run `kaggle-url`. |
 | `unc: ... unreachable` or `HTTP 530` | The Kaggle session stopped or the link broke. Run cell 4 again (or all of cells 1 to 4 if the session stopped), then `kaggle-url`. |
