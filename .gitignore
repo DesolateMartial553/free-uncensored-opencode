@@ -1,0 +1,11 @@
+# never commit endpoint credentials or session files
+kaggle.json
+*.tmp
+unc-*.json
+# notebook run-time files
+ollama.log
+proxy.log
+cf.log
+cloudflared
+.ipynb_checkpoints/
+__pycache__/
